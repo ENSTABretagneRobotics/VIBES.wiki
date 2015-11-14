@@ -1,3 +1,42 @@
+## Information for Users
+
+[GNU Octave](http://www.gnu.org/software/octave/) is a high-level programming language for numerical computing, which is specialized on applications with vectors and matrices. Advanced techniques like broadcasting of values and vectorization of functions make it easy to do computations on a large number of values. Programs written for MATLAB can usually run in Octave with no or only minor changes.
+
+Download (Octave if free software): <http://www.gnu.org/software/octave/download.html>
+
+### Installation
+The VIBes client-api for Octave can be installed as follows:
+
+* Either from the release,
+  in Octave navigate to the download folder and execute `pkg install vibes-X.X.X.tar.gz`
+* or from source: run `make -C client-api/Octave install` in the git workspace.
+
+### Usage
+Before usage, the Octave package must be loaded, which adds the functions to the search path. Execute `pkg load vibes` in Octave. Also you want to launch the VIBes viewer to see the results. After loading the package, the functions can be used like follows:
+
+````
+pkg load vibes
+vibes.beginDrawing
+vibes.drawBox (0, 1, 2, 3)
+vibes.endDrawing
+````
+
+### Integration of interval arithmetic packages
+The function `vibes.drawBox` and `vibes.drawBoxes` can be used together with interval data types from the following Octave packages:
+
+* the free [Octave-Forge interval package](http://octave.sourceforge.net/interval/),
+  which is also compliant to IEEE Std 1788-2015, IEEE standard for interval arithmetic
+* the proprietary [INTLAB toolbox for Octave](http://www.ti3.tu-harburg.de/rump/intlab/)
+
+````
+pkg load vibes interval
+vibes.beginDrawing
+x = infsupdec ("[0, 3]")
+y = sin (x) + 42
+vibes.drawBox (x, y, "blue")
+vibes.endDrawing
+````
+
 ## Information for Developers
 
 The VIBes client API for Octave comprises the following parts. A big advantages from the chosen architecture is that communication with the VIBes viewer is handled by the already existing C++ API.
