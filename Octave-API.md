@@ -7,8 +7,9 @@ Download (Octave if free software): <http://www.gnu.org/software/octave/download
 ### Installation
 The VIBes client-api for Octave can be installed as follows:
 
-* Either from the release,
+* Either from the VIBes release,
   in Octave navigate to the download folder and execute `pkg install vibes-X.X.X.tar.gz`
+* or from Octave-Forge: in Octave execute `pkg install -forge vibes`
 * or from source: run `make -C client-api/Octave install` in the git workspace.
 
 ### Usage
@@ -39,7 +40,7 @@ vibes.endDrawing
 
 ## Information for Developers
 
-The VIBes client API for Octave comprises the following parts. A big advantages from the chosen architecture is that communication with the VIBes viewer is handled by the already existing C++ API.
+The VIBes client API for Octave comprises the following parts. A big advantages from the chosen architecture is that communication with the VIBes viewer is handled by the already existing C++ client API.
 
 ````
   ,--------.  Octave API  ,----------.  VIBes  C++  ,--------------.
@@ -81,3 +82,15 @@ The VIBes client API for Octave comprises the following parts. A big advantages 
 Above components are combined in standard [Octave package format](https://www.gnu.org/software/octave/doc/interpreter/Packages.html), such that they can be installed with the `pkg` function inside Octave, which automatically handles compilation of the oct-file and adds the package functions to the path.
 
 Although the VIBes client API for Octave will not run in MATLAB, compatibility with the VIBes client API for MATLAB is intended. It shall be possible that MATLAB applications, which use VIBes, can also run in Octave.
+
+### Release to Octave-Forge
+
+The Octave client-api is also released at http://octave.sourceforge.net/vibes/.
+
+1. Push the release version to the clone repository at
+   https://sourceforge.net/p/octave/vibes/
+2. Also push a release tag `release-X.X.X`
+3. Create the tarballs (Octave package and html) with
+   `make -C client-api/Octave release`
+4. Upload tarballs and md5 to the [Package release tracker](https://sourceforge.net/p/octave/package-releases/)
+5. Once it's accepted, an Octave-Forge admin will upload it and make an announcement on the mailing list. 
